@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#6e1f2f" />
-  <meta name="description" content="Wedding invitation — Rohit & Radha" />
-  <title>Rohit & Radha | Wedding Invitation</title>
+  <meta name="description" content="Wedding invitation — Krushna & Tanushri" />
+  <title>Krushna & Tanushri | Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
@@ -114,7 +114,14 @@
       transform: translateZ(-6px);
       box-shadow: inset 2px 0 8px rgba(0,0,0,0.06);
     }
-    .ganesh-emblem { width: 88px; height: 88px; filter: drop-shadow(0 2px 8px rgba(201,169,98,0.4)); }
+    .ganesh-emblem {
+      width: 88px; height: 88px; object-fit: contain;
+      filter: drop-shadow(0 2px 8px rgba(201,169,98,0.4));
+    }
+    .ganesh-emblem.ganesh-photo { border-radius: 50%; display: none; }
+    .ganesh-emblem.ganesh-photo.active { display: block; }
+    .ganesh-graphic { display: block; }
+    .ganesh-graphic.hidden { display: none; }
     .cover-names {
       font-family: var(--font-display); color: var(--gold-light);
       font-size: 1.35rem; letter-spacing: 0.12em; text-align: center;
@@ -139,7 +146,7 @@
 </head>
 <body class="motion-on">
   <div id="loader" aria-live="polite">
-    <svg class="loader-ganesh" viewBox="0 0 100 100" aria-hidden="true"><use href="#ganesh"/></svg>
+    <svg class="loader-ganesh" viewBox="0 0 120 120" aria-hidden="true"><use href="#ganesh"/></svg>
     <div class="loader-bar"><span id="loadProgress"></span></div>
     <p class="loader-text">Preparing your invitation…</p>
   </div>
@@ -153,9 +160,10 @@
         <div class="book-back"></div>
         <div class="book-pages"></div>
         <div class="book-cover">
-          <svg class="ganesh-emblem" viewBox="0 0 100 100"><use href="#ganesh"/></svg>
-          <p class="cover-names">Rohit &amp; Radha</p>
-          <p class="cover-sub">Wedding · 2026</p>
+          <svg class="ganesh-emblem ganesh-graphic" viewBox="0 0 120 120" aria-hidden="true"><use href="#ganesh"/></svg>
+          <img class="ganesh-emblem ganesh-photo" src="photos/ganesh.png" width="88" height="88" alt="" decoding="async" />
+          <p class="cover-names">Krushna &amp; Tanushri</p>
+          <p class="cover-sub">Wedding · 2027</p>
         </div>
       </div>
     </div>
@@ -174,13 +182,14 @@
           <div class="arch-bg" id="heroBg"></div>
           <div class="arch-overlay"></div>
           <div class="arch-content">
-            <svg class="medallion" viewBox="0 0 100 100"><use href="#ganesh"/></svg>
+            <svg class="medallion ganesh-graphic" viewBox="0 0 120 120"><use href="#ganesh"/></svg>
+            <img class="medallion ganesh-photo" src="photos/ganesh.png" width="52" height="52" alt="" decoding="async" />
             <p class="blur-in families d1">Together with their families</p>
             <h1 class="name groom"><span id="groomTyped"></span></h1>
-            <p class="blur-in parent d2">Son of Anand &amp; Pooja</p>
+            <p class="blur-in parent d2">Son of Pralhad &amp; Nirmala</p>
             <p class="amp blur-in d3">&amp;</p>
             <h1 class="name bride"><span id="brideTyped"></span></h1>
-            <p class="blur-in parent d2">Daughter of Ajay &amp; Swati</p>
+            <p class="blur-in parent d2">Daughter of Chandrakant &amp; Namrata</p>
             <p class="blur-in invite-line d4">Request the honour of your presence<br />as they tie the knot and begin forever.</p>
           </div>
         </div>
@@ -199,11 +208,11 @@
             <svg class="corner-rose tr" viewBox="0 0 40 40"><use href="#rose-small"/></svg>
             <svg class="corner-rose bl" viewBox="0 0 40 40"><use href="#rose-small"/></svg>
             <svg class="corner-rose br" viewBox="0 0 40 40"><use href="#rose-small"/></svg>
-            <svg class="sd-ganesh" viewBox="0 0 80 80"><use href="#ganesh"/></svg>
+            <svg class="sd-ganesh" viewBox="0 0 120 120"><use href="#ganesh"/></svg>
             <p class="sd-label">Save the Date</p>
-            <p class="sd-date">29 December 2026</p>
-            <p class="sd-time">Pheras at 8:30 PM</p>
-            <p class="sd-venue">Apna Hall, Lucknow</p>
+            <p class="sd-date">26 January 2027</p>
+            <p class="sd-time">Pheras at 12:37 PM</p>
+            <p class="sd-venue">Padmalay Hall, Jalgaon</p>
           </div>
         </div>
         <button type="button" class="tassel" id="tassel" aria-label="Pull to reveal date">
@@ -218,9 +227,9 @@
 
     <section class="section festivities" id="festivities">
       <h2 class="sec-title blur-in-view">Wedding Festivities</h2>
-      <motion.div class="carousel-3d" id="eventCarousel">
+      <div class="carousel-3d" id="eventCarousel">
         <div class="carousel-track" id="eventTrack"></div>
-      </motion.div>
+      </div>
       <p class="carousel-hint">Swipe for each celebration</p>
     </section>
 
@@ -235,11 +244,12 @@
     <section class="section reception" id="reception">
       <div class="reception-card blur-in-view">
         <div class="sparkles" aria-hidden="true"></div>
-        <h2>Grand Reception</h2>
-        <p class="rec-date">30 December 2026 · 7:00 PM</p>
-        <p class="rec-place">Apna Hall, Lucknow</p>
-        <p class="rec-dress">Dress code: Elegant festive · wine &amp; gold tones</p>
-        <p class="rec-note">Join us for dinner, blessings, and dancing under the stars.</p>
+        <h2>Wedding Day</h2>
+        <p class="rec-date">26 January 2027</p>
+        <p class="rec-place">Padmalay Hall, Jalgaon</p>
+        <p class="rec-dress">Vaidik Vivaah · 7:00 AM<br/>Baraat &amp; Pheras · 12:37 PM</p>
+        <p class="rec-note">Festive attire · red &amp; gold</p>
+        <a class="btn-gold rec-map" href="https://maps.app.goo.gl/LkTbCPMhFNeMCCra9" target="_blank" rel="noopener">Open marriage hall map</a>
       </div>
     </section>
 
@@ -248,19 +258,19 @@
       <button type="button" class="map-card blur-in-view" id="mapCard" aria-label="Open in Google Maps">
         <canvas class="map-illus" id="mapCanvas" width="320" height="200"></canvas>
         <span class="map-pin"></span>
-        <p>Apna Hall, Lucknow</p>
+        <p>Padmalay Hall, Jalgaon</p>
       </button>
       <div class="loc-actions">
-        <a class="btn-gold" id="directionsBtn" href="https://share.google/BNOxKmcze7Bixxtcl" target="_blank" rel="noopener">Get directions</a>
+        <a class="btn-gold" id="directionsBtn" href="https://maps.app.goo.gl/LkTbCPMhFNeMCCra9" target="_blank" rel="noopener">Get directions</a>
         <button type="button" class="btn-outline" id="copyAddress">Copy address</button>
       </div>
       <button type="button" class="btn-song" id="songBtn">Our song ♫</button>
     </section>
 
     <footer class="closing blur-in-view">
-      <svg viewBox="0 0 80 80"><use href="#ganesh"/></svg>
+      <svg viewBox="0 0 120 120"><use href="#ganesh"/></svg>
       <p class="closing-line">We can&apos;t wait to celebrate with you!</p>
-      <p class="families-footer">Rohit · Radha<br /><span>Anand &amp; Pooja · Ajay &amp; Swati</span></p>
+      <p class="families-footer">Krushna · Tanushri<br /><span>Pralhad &amp; Nirmala · Chandrakant &amp; Namrata</span></p>
     </footer>
   </main>
 
@@ -270,16 +280,38 @@
 
   <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0">
     <defs>
-      <symbol id="ganesh" viewBox="0 0 100 100">
-        <circle cx="50" cy="50" r="48" fill="none" stroke="#c9a962" stroke-width="2"/>
-        <ellipse cx="50" cy="52" rx="28" ry="32" fill="#e8d5a3" opacity="0.9"/>
-        <ellipse cx="50" cy="38" rx="22" ry="20" fill="#c9a962"/>
-        <path d="M30 55 Q50 75 70 55" fill="none" stroke="#6e1f2f" stroke-width="2"/>
-        <circle cx="42" cy="36" r="3" fill="#4a1220"/>
-        <circle cx="58" cy="36" r="3" fill="#4a1220"/>
-        <path d="M50 22 L54 8 L46 8 Z" fill="#c9a962"/>
-        <path d="M22 48 C15 35 18 20 28 28" fill="none" stroke="#c9a962" stroke-width="3"/>
-        <path d="M78 48 C85 35 82 20 72 28" fill="none" stroke="#c9a962" stroke-width="3"/>
+      <symbol id="ganesh" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="56" fill="#faf6f0" stroke="#c9a962" stroke-width="2.2"/>
+        <circle cx="60" cy="60" r="50" fill="none" stroke="#e8d5a3" stroke-width="1"/>
+        <!-- seat / legs -->
+        <path d="M44 88 Q60 96 76 88 L74 82 Q60 86 46 82 Z" fill="#a8863a"/>
+        <!-- belly & dhoti -->
+        <ellipse cx="60" cy="78" rx="20" ry="16" fill="#e8d5a3"/>
+        <path d="M42 76 Q60 86 78 76" fill="none" stroke="#c9a962" stroke-width="1.2"/>
+        <!-- left arm with modak -->
+        <path d="M40 72 C32 68 30 58 36 54" fill="none" stroke="#c9a962" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="34" cy="52" r="5" fill="#6e1f2f"/>
+        <!-- right arm raised -->
+        <path d="M80 72 C88 64 90 52 84 46" fill="none" stroke="#c9a962" stroke-width="3" stroke-linecap="round"/>
+        <!-- head -->
+        <ellipse cx="60" cy="50" rx="24" ry="22" fill="#e8d5a3"/>
+        <!-- ears -->
+        <path d="M38 52 C28 48 22 58 30 64 C34 58 36 54 38 52Z" fill="#e8d5a3" stroke="#c9a962" stroke-width="1"/>
+        <path d="M82 52 C92 48 98 58 90 64 C86 58 84 54 82 52Z" fill="#e8d5a3" stroke="#c9a962" stroke-width="1"/>
+        <!-- crown (mukut) -->
+        <path d="M44 36 L60 22 L76 36 L70 42 L50 42 Z" fill="#c9a962"/>
+        <path d="M52 30 L60 24 L68 30" fill="none" stroke="#a8863a" stroke-width="1"/>
+        <circle cx="60" cy="26" r="3" fill="#6e1f2f"/>
+        <!-- eyes -->
+        <ellipse cx="52" cy="48" rx="2.5" ry="3.5" fill="#4a1220"/>
+        <ellipse cx="68" cy="48" rx="2.5" ry="3.5" fill="#4a1220"/>
+        <!-- tusk -->
+        <path d="M70 54 L78 58 L70 61 Z" fill="#faf6f0" stroke="#c9a962" stroke-width="0.8"/>
+        <!-- trunk curled left with modak tip -->
+        <path d="M58 58 C48 62 44 72 50 80 C54 78 58 72 60 66 C62 60 60 58 58 58Z" fill="#e8d5a3" stroke="#a8863a" stroke-width="1"/>
+        <path d="M48 80 C46 82 48 84 52 83" fill="none" stroke="#a8863a" stroke-width="1"/>
+        <!-- third eye dot -->
+        <circle cx="60" cy="42" r="1.5" fill="#6e1f2f"/>
       </symbol>
       <symbol id="rose-small" viewBox="0 0 40 40">
         <circle cx="20" cy="22" r="8" fill="#b83a4a" opacity="0.7"/>
@@ -354,6 +386,7 @@
       text-align: center; padding: 1.25rem 1rem;
     }
     .medallion { width: 52px; height: 52px; margin-bottom: 0.5rem; }
+    .medallion.ganesh-photo { border-radius: 50%; }
     .families {
       font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--wine);
       margin-bottom: 0.75rem;
@@ -468,7 +501,7 @@
 
     /* Event carousel */
     .carousel-3d {
-      perspective: 900px; height: 340px; position: relative; overflow: visible;
+      perspective: 900px; height: 368px; position: relative; overflow: visible;
     }
     .carousel-track {
       position: relative; width: 100%; height: 100%;
@@ -476,9 +509,9 @@
     }
     .event-card {
       position: absolute; left: 50%; top: 50%;
-      width: min(280px, 88vw); height: 300px;
+      width: min(280px, 88vw); height: 328px;
       margin-left: calc(min(280px, 88vw) / -2);
-      margin-top: -150px;
+      margin-top: -164px;
       background: var(--ivory);
       border: 2px solid rgba(201,169,98,0.6);
       border-radius: 16px;
@@ -507,6 +540,13 @@
       display: flex; align-items: center; gap: 8px; margin-top: 0.6rem; font-size: 0.72rem;
     }
     .swatch { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.1); flex-shrink: 0; }
+    .swatch.multi { background: linear-gradient(135deg, #c0392b 50%, #c9a962 50%); }
+    .swatch.any { background: linear-gradient(135deg, #9b59b6, #fd79a8, #f4c430); }
+    .event-map {
+      display: inline-block; margin-top: 0.55rem; font-size: 0.68rem; font-weight: 600;
+      color: var(--wine); text-decoration: none; border-bottom: 1px solid var(--gold);
+    }
+    .reception-card .rec-map { margin-top: 1rem; font-size: 0.75rem; }
     .carousel-hint { text-align: center; font-size: 0.7rem; color: #888; margin-top: 1rem; }
 
     /* Photo carousel */
@@ -611,24 +651,27 @@
       setVH();
       window.addEventListener('resize', setVH);
 
+      const MAP_HOME = 'https://maps.app.goo.gl/Y67mEVbWbPE6woyQ6';
+      const MAP_HALL = 'https://maps.app.goo.gl/LkTbCPMhFNeMCCra9';
+
       const ASSETS = [
         'photos/photo1.jpg', 'photos/photo2.jpg', 'photos/photo3.jpg',
-        'song.mp3'
+        'photos/ganesh.png', 'song.mp3'
       ];
       const YOUTUBE_SONG = 'https://www.youtube.com/watch?v=-eWV497Erkw&list=RD-eWV497Erkw&start_radio=1';
-      const WEDDING_UTC = Date.UTC(2026, 11, 29, 15, 0, 0); /* 8:30 PM IST */
+      const WEDDING_UTC = Date.UTC(2027, 0, 26, 7, 7, 0); /* 12:37 PM IST */
 
       const EVENTS = [
-        { name: 'Haldi', day: '26 December 2026', time: '10:00 AM', place: 'Apna Hall, Lucknow', dress: 'Wear yellow', color: '#f4c430', icon: '🌼', scene: 'haldi' },
-        { name: 'Mehendi', day: '27 December 2026', time: '4:00 PM', place: 'Apna Hall, Lucknow', dress: 'Wear green', color: '#2d6a4f', icon: '🌿', scene: 'mehendi' },
-        { name: 'Sangeet', day: '28 December 2026', time: '7:00 PM', place: 'Apna Hall, Lucknow', dress: 'Indo-western', color: '#9b59b6', icon: '💃', scene: 'sangeet' },
-        { name: 'Baraat & Pheras', day: '29 December 2026', time: '8:30 PM', place: 'Apna Hall, Lucknow', dress: 'Festive', color: '#c0392b', icon: '🔥', scene: 'pheras' },
+        { name: 'Mehendi & Sangeet', day: '24 January 2027', time: '6:00 PM', place: 'Home', dress: 'Indo-western · any colours', swatch: 'any', icon: '💃', scene: 'sangeet', map: MAP_HOME },
+        { name: 'Haldi', day: '25 January 2027', time: '5:00 PM', place: 'Home', dress: 'Kurta · yellow', color: '#f4c430', icon: '🌼', scene: 'haldi', map: MAP_HOME },
+        { name: 'Vaidik Vivaah', day: '26 January 2027', time: '7:00 AM', place: 'Padmalay Hall, Jalgaon', dress: 'Festive · red & gold', swatch: 'multi', icon: '🪔', scene: 'vivaah', map: MAP_HALL },
+        { name: 'Baraat Afternoon', day: '26 January 2027', time: '12:37 PM', place: 'Padmalay Hall, Jalgaon', dress: 'Festive attire', swatch: 'multi', icon: '🐴', scene: 'baraat', map: MAP_HALL },
       ];
 
       const STORY = [
-        { src: 'photos/photo1.jpg', cap: 'Where our story began — laughter, chai, and countless sunsets.' },
-        { src: 'photos/photo2.jpg', cap: 'Two hearts, one dream, endless gratitude for family.' },
-        { src: 'photos/photo3.jpg', cap: 'And now we invite you to write the next chapter with us.' },
+        { src: 'photos/photo1.jpg', cap: 'Krushna & Tanushri — where it all began.' },
+        { src: 'photos/photo2.jpg', cap: 'Blessed by family, guided by love.' },
+        { src: 'photos/photo3.jpg', cap: 'We can&apos;t wait to celebrate with you in Jalgaon.' },
       ];
 
       let loadDone = 0;
@@ -655,6 +698,15 @@
       setTimeout(() => { if (!hasMp3 && loadDone < totalLoad) tickLoad(); }, 2500);
 
       Promise.all(imgPromises);
+
+      (function tryCustomGanesh() {
+        const probe = new Image();
+        probe.onload = () => {
+          document.querySelectorAll('.ganesh-photo').forEach(el => el.classList.add('active'));
+          document.querySelectorAll('.ganesh-graphic').forEach(el => el.classList.add('hidden'));
+        };
+        probe.src = 'photos/ganesh.png';
+      })();
 
       /* —— Rose & marigold sprites (canvas once) —— */
       function makeRoseDataURL(w, h, hue) {
@@ -754,7 +806,8 @@
         haldi: 'linear-gradient(135deg, #f4c430 0%, #ffeaa7 50%, #f39c12 100%)',
         mehendi: 'linear-gradient(135deg, #2d6a4f 0%, #95d5b2 100%)',
         sangeet: 'linear-gradient(135deg, #9b59b6 0%, #fd79a8 100%)',
-        pheras: 'linear-gradient(135deg, #c0392b 0%, #f1c40f 80%)',
+        vivaah: 'linear-gradient(135deg, #c0392b 0%, #f1c40f 70%)',
+        baraat: 'linear-gradient(135deg, #6e1f2f 0%, #c9a962 60%)',
       };
 
       const track = document.getElementById('eventTrack');
@@ -762,11 +815,14 @@
       EVENTS.forEach((ev, i) => {
         const card = document.createElement('article');
         card.className = 'event-card';
+        const swatchClass = ev.swatch ? `swatch ${ev.swatch}` : 'swatch';
+        const swatchStyle = ev.color ? `style="background:${ev.color}"` : '';
         card.innerHTML = `
           <div class="scene" style="background:${scenes[ev.scene]}"><span class="icon">${ev.icon}</span></div>
           <h3>${ev.name}</h3>
           <p class="meta">${ev.day}<br/>${ev.time}<br/>${ev.place}</p>
-          <div class="dress-row"><span class="swatch" style="background:${ev.color}"></span><span>${ev.dress}</span></div>`;
+          <div class="dress-row"><span class="${swatchClass}" ${swatchStyle}></span><span>${ev.dress}</span></div>
+          <a class="event-map" href="${ev.map}" target="_blank" rel="noopener">View location map</a>`;
         card.dataset.index = i;
         track.appendChild(card);
       });
@@ -887,10 +943,10 @@
       drawMap();
 
       document.getElementById('mapCard').addEventListener('click', () => {
-        window.open('https://share.google/BNOxKmcze7Bixxtcl', '_blank', 'noopener');
+        window.open(MAP_HALL, '_blank', 'noopener');
       });
       document.getElementById('copyAddress').addEventListener('click', async () => {
-        const text = 'Apna Hall, Lucknow';
+        const text = 'Padmalay Hall, Jalgaon';
         try {
           await navigator.clipboard.writeText(text);
           document.getElementById('copyAddress').textContent = 'Copied!';
@@ -927,18 +983,18 @@
           'BEGIN:VCALENDAR',
           'VERSION:2.0',
           'BEGIN:VEVENT',
-          'DTSTART:20261229T150000Z',
-          'DTEND:20261229T190000Z',
-          'SUMMARY:Rohit & Radha — Wedding Pheras',
-          'LOCATION:Apna Hall, Lucknow',
-          'DESCRIPTION:Baraat & Pheras — 8:30 PM IST',
+          'DTSTART:20270126T070700Z',
+          'DTEND:20270126T110700Z',
+          'SUMMARY:Krushna & Tanushri — Wedding Pheras',
+          'LOCATION:Padmalay Hall, Jalgaon',
+          'DESCRIPTION:Baraat & Pheras — 12:37 PM IST',
           'END:VEVENT',
           'END:VCALENDAR'
         ].join('\r\n');
         const blob = new Blob([ics], { type: 'text/calendar' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = 'rohit-radha-wedding.ics';
+        a.download = 'krushna-tanushri-wedding.ics';
         a.click();
         URL.revokeObjectURL(a.href);
       });
@@ -1121,8 +1177,8 @@
           document.querySelectorAll('#hero .blur-in').forEach(el => {
             el.classList.add('run');
           });
-          typeName(document.getElementById('groomTyped'), 'Rohit', () => {
-            typeName(document.getElementById('brideTyped'), 'Radha');
+          typeName(document.getElementById('groomTyped'), 'Krushna', () => {
+            typeName(document.getElementById('brideTyped'), 'Tanushri');
           });
         }, 1600);
       }
