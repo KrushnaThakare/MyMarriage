@@ -274,7 +274,7 @@
     </footer>
   </main>
 
-  <audio id="bgAudio" preload="auto" loop playsinline>
+  <audio id="bgAudio" preload="auto" loop playsinline webkit-playsinline>
     <source src="song.mp3" type="audio/mpeg" />
   </audio>
 
@@ -693,9 +693,21 @@
 
       const audio = document.getElementById('bgAudio');
       let hasMp3 = false;
-      audio.addEventListener('canplaythrough', () => { hasMp3 = true; tickLoad(); }, { once: true });
-      audio.addEventListener('error', () => { tickLoad(); }, { once: true });
-      setTimeout(() => { if (!hasMp3 && loadDone < totalLoad) tickLoad(); }, 2500);
+      let audioLoadSettled = false;
+      const settleAudioLoad = () => {
+        if (audioLoadSettled) return;
+        audioLoadSettled = true;
+        hasMp3 = !audio.error;
+        tickLoad();
+      };
+      const markMp3Ready = () => {
+        if (!audio.error) hasMp3 = true;
+      };
+      audio.addEventListener('loadedmetadata', markMp3Ready);
+      audio.addEventListener('canplaythrough', () => { markMp3Ready(); settleAudioLoad(); }, { once: true });
+      audio.addEventListener('error', settleAudioLoad, { once: true });
+      audio.load();
+      setTimeout(settleAudioLoad, 4500);
 
       Promise.all(imgPromises);
 
@@ -1125,39 +1137,50 @@
       let musicPlaying = false;
       let musicVolume = 0;
 
-      function fadeInMusic() {
-        if (hasMp3) {
-          fab.classList.add('show');
-          audio.volume = 0;
-          audio.play().catch(() => {});
+      function beginMusicFadeIn() {
+        musicVolume = 0;
+        audio.volume = 0;
+        const fade = setInterval(() => {
+          musicVolume = Math.min(0.35, musicVolume + 0.02);
+          audio.volume = musicVolume;
+          if (musicVolume >= 0.35) clearInterval(fade);
+        }, 120);
+      }
+
+      function tryPlayMusic() {
+        fab.classList.add('show');
+        fab.title = 'Music';
+        if (audio.error) audio.load();
+        return audio.play().then(() => {
+          hasMp3 = true;
           musicPlaying = true;
           fab.textContent = '❚❚';
-          const fade = setInterval(() => {
-            musicVolume = Math.min(0.35, musicVolume + 0.02);
-            audio.volume = musicVolume;
-            if (musicVolume >= 0.35) clearInterval(fade);
-          }, 120);
-        } else {
-          fab.classList.add('show');
-          fab.textContent = '♫';
-          fab.title = 'Our song on YouTube';
-        }
+          beginMusicFadeIn();
+        }).catch(() => {
+          hasMp3 = !audio.error;
+          musicPlaying = false;
+          fab.textContent = hasMp3 ? '▶' : '♫';
+          if (!hasMp3) fab.title = 'Our song on YouTube';
+        });
+      }
+
+      function fadeInMusic() {
+        tryPlayMusic();
       }
 
       fab.addEventListener('click', () => {
-        if (hasMp3) {
-          if (musicPlaying) {
-            audio.pause();
-            fab.textContent = '▶';
-            musicPlaying = false;
-          } else {
-            audio.play();
-            fab.textContent = '❚❚';
-            musicPlaying = true;
-          }
-        } else {
+        if (audio.error) {
           window.open(YOUTUBE_SONG, '_blank', 'noopener');
+          return;
         }
+        if (musicPlaying) {
+          audio.pause();
+          fab.textContent = '▶';
+          musicPlaying = false;
+          return;
+        }
+        audio.volume = musicVolume || 0.35;
+        tryPlayMusic();
       });
 
       let opened = false;

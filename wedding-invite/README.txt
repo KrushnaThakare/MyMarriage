@@ -8,7 +8,8 @@ Custom Ganesh image (optional):
   The invite will use it on the book cover and hero instead of the built-in SVG.
 
 Music:
-  Place song.mp3 next to index.html for soft background music.
+  The file MUST be named exactly song.mp3 (same folder as index.html).
+  Long names or "#" in filenames break the player on the web.
   Without song.mp3, guests use the "Our song" YouTube button.
 
 Maps:
